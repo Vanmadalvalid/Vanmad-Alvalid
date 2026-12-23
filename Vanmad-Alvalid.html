@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            font-family: Arial, sans-serif;
+        }
+
+        form {
+            max-width: 480px;
+        }
+
+        label {
+            display: inline-block;
+            width: 90px;
+            vertical-align: top;
+        }
+
+        input,
+        select,
+        textarea {
+            margin-bottom: 10px;
+            padding: 5px;
+            max-width: calc(100% - 95px);
+        }
+
+        textarea {
+            vertical-align: top;
+        }
+
+        @media (max-width: 480px) {
+            label {
+                display: block;
+                width: 100%;
+            }
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            input[type="button"],
+            input[type="reset"] {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>JavaScript</h1>
+        <form id="gradeForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name">
+            <br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email">
+            <br>
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age">
+            <br>
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+            <br>
+            <label for="HTML">HTML: </label>
+            <input type="number" id="HTML" name="HTML" min="0" max="100" required inputmode="decimal">
+            <br>
+            <label for="CSS">CSS: </label>
+            <input type="number" id="CSS" name="CSS" min="0" max="100" required inputmode="decimal">
+            <br>
+            <label for="JavaScript">JavaScript: </label>
+            <input type="number" id="JavaScript" name="JavaScript" min="0" max="100" required inputmode="decimal">
+            <br>
+            <label for="score">Score:</label>
+            <input type="number" id="score" name="score" readonly>
+            <br>
+            <label for="grade">Grade:</label>
+            <input type="text" id="grade" name="grade" readonly>
+            <br>
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" readonly></textarea>
+            <br>
+            <input type="button" value="Submit" onclick="calculateGrade()">
+            <input type="reset" value="Reset">
+
+        </form>
+    </div>
+    <script> 
+ function calculateGrade() {
+    var form = document.getElementById("gradeForm");
+    var htmlScore = parseFloat(document.getElementById("HTML").value);// int=> 9, 10000
+    var cssScore = parseFloat(document.getElementById("CSS").value); // float=> 9.40, 1000.80
+    var jsScore = parseFloat(document.getElementById("JavaScript").value);
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    var avg = (htmlScore + cssScore + jsScore) / 3;
+    document.getElementById("score").value = avg.toFixed(2);
+
+    var grade;
+    if (avg >= 90) {
+        grade = "A";
+    } else if (avg >= 80) {
+        grade = "B";
+    } else if (avg >= 70) {
+        grade = "C";
+    } else if (avg >= 60) {
+        grade = "D";
+    } else if (avg >= 50) {
+        grade = "E";
+    } else {
+        grade = "Fail";
+    }
+
+    document.getElementById("grade").value = grade;
+ }
+ 
+ 
+ 
+</script>
+</body>
+
+</html>
